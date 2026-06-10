@@ -1,0 +1,39 @@
+@model List<GameVault.Models.Juego>
+@{
+    ViewData["Title"] = "Pendientes";
+}
+
+<h2 style="margin-bottom:20px;">📋 Cola de pendientes</h2>
+<p style="color:#aaa; margin-bottom:20px;">El primero de la lista es el próximo que jugarás.</p>
+
+@if (!Model.Any())
+{
+    <div class="card">
+        <p style="color:#aaa;">No tienes juegos pendientes. Añádelos desde la ficha de cada juego.</p>
+    </div>
+}
+else
+{
+    <div>
+        @for (int i = 0; i < Model.Count; i++)
+        {
+            var j = Model[i];
+            <div class="card" style="display:flex; align-items:center; gap:16px;">
+                <div style="font-size:1.5rem; color:#e94560; font-weight:bold; min-width:30px;">@(i + 1)</div>
+                @if (!string.IsNullOrEmpty(j.UrlPortada))
+                {
+                    <img src="@j.UrlPortada" alt="@j.Titulo" style="width:60px; height:60px; object-fit:cover; border-radius:4px;" onerror="this.style.display='none'" />
+                }
+                <div style="flex:1;">
+                    <strong>@j.Titulo</strong>
+                    <p style="color:#aaa; font-size:0.85rem;">@j.Plataforma · @j.Genero</p>
+                </div>
+                <a href="/Juegos/Detalle/@j.Id" class="btn btn-secondary">Ver ficha</a>
+                <form method="post" action="/Pendientes/Eliminar">
+                    <input type="hidden" name="id" value="@j.Id" />
+                    <button type="submit" class="btn btn-danger">Quitar</button>
+                </form>
+            </div>
+        }
+    </div>
+}

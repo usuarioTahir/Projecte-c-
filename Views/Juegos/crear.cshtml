@@ -1,0 +1,64 @@
+@model GameVault.Models.Juego
+@{
+    ViewData["Title"] = "Añadir Juego";
+}
+
+<h2 style="margin-bottom:20px;">➕ Añadir Juego</h2>
+
+<div class="card" style="max-width:600px;">
+    <form method="post" action="/Juegos/Crear">
+        <label>Título *</label>
+        <input name="Titulo" required />
+
+        <label>Desarrollador</label>
+        <input name="Desarrollador" />
+
+        <label>Año de lanzamiento</label>
+        <input name="FechaLanzamiento" type="number" min="1970" max="2030" />
+
+        <label>Plataforma</label>
+        <input name="Plataforma" placeholder="PS5, PC, Switch..." />
+
+        <label>Género</label>
+        <input name="Genero" placeholder="Acción, RPG, Deportes..." />
+
+        <label>Nota (0-10, ej: 8.5)</label>
+        <input name="Nota" type="number" step="0.1" min="0" max="10" />
+
+        <label>Horas jugadas</label>
+        <input name="HorasJugadas" type="number" min="0" />
+
+        <label>Estado</label>
+        <select name="Estado">
+            <option value="SinEmpezar">Sin empezar</option>
+            <option value="EnProgreso">En progreso</option>
+            <option value="Completado">Completado</option>
+        </select>
+
+        <label>URL Portada</label>
+        <input name="UrlPortada" placeholder="https://..." />
+
+        <label>Tamaño (GB)</label>
+        <input name="tamanyoGB" type="number" step="0.1" min="0" />
+
+        @if (ViewData.ModelState.ErrorCount > 0)
+        {
+            <div class="alert-error">
+                @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                {
+                    <p>@error.ErrorMessage</p>
+                }
+            </div>
+        }
+
+        <button type="submit" class="btn btn-primary" style="width:100%; margin-top:8px;">Guardar juego</button>
+    </form>
+</div>
+
+<script>
+    function toggleTipo() {
+        var esDigital = document.getElementById("esDigital").value === "true";
+        document.getElementById("camposFisico").style.display = esDigital ? "none" : "block";
+        document.getElementById("camposDigital").style.display = esDigital ? "block" : "none";
+    }
+</script>

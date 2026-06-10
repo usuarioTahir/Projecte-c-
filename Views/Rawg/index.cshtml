@@ -1,0 +1,53 @@
+@model List<GameVault.Services.RawgResultado>
+@{
+    ViewData["Title"] = "Buscar en RAWG";
+}
+
+<h2 style="margin-bottom:20px;">🔍 Buscar juegos en RAWG</h2>
+
+<div class="card" style="margin-bottom:24px;">
+    <form method="post" action="/Rawg/Buscar" style="display:flex; gap:12px; align-items:flex-end;">
+        <div style="flex:1;">
+            <label>Nombre del juego</label>
+            <input name="query" value="@ViewBag.Query" placeholder="Ej: The Witcher" required />
+        </div>
+        <button type="submit" class="btn btn-primary">Buscar</button>
+    </form>
+</div>
+
+@if (Model != null && Model.Any())
+{
+    <div class="grid-cards">
+        @foreach (var r in Model)
+        {
+            <div class="game-card">
+                @if (!string.IsNullOrEmpty(r.background_image))
+                {
+                    <img src="@r.background_image" alt="@r.name" onerror="this.style.display='none'" />
+                }
+                else
+                {
+                    <div style="height:140px; background:#0f3460; display:flex; align-items:center; justify-content:center; font-size:2rem;">🎮</div>
+                }
+                <div class="info">
+                    <h3>@r.name</h3>
+                    <p>⭐ @r.rating.ToString("0.0")</p>
+                    <p style="font-size:0.75rem; color:#aaa;">
+                        @string.Join(", ", r.platforms.Take(3).Select(p => p.platform.name))
+                    </p>
+                    <form method="post" action="/Rawg/Importar" style="margin-top:10px;">
+                        <input type="hidden" name="titulo" value="@r.name" />
+                        <input type="hidden" name="urlPortada" value="@r.background_image" />
+                        <input type="hidden" name="nota" value="@r.rating.ToString("0.0", System.Globalization.CultureInfo.InvariantCulture)" />
+                        <input type="hidden" name="plataformas" value="@string.Join(",", r.platforms.Select(p => p.platform.name))" />
+                        <button type="submit" class="btn btn-success" style="width:100%;">⬇️ Importar</button>
+                    </form>
+                </div>
+            </div>
+        }
+    </div>
+}
+else if (ViewBag.Query != null)
+{
+    <p style="color:#aaa;">No se encontraron resultados para "@ViewBag.Query".</p>
+}

@@ -1,0 +1,74 @@
+@model List<GameVault.Models.Juego>
+@{
+    ViewData["Title"] = "Mi Colección";
+}
+
+<h2 style="margin-bottom:20px;">🕹️ Mi Colección</h2>
+
+<div class="card" style="margin-bottom:24px;">
+    <form method="get" action="/Juegos" style="display:flex; gap:12px; flex-wrap:wrap; align-items:flex-end;">
+        <div style="flex:1; min-width:150px;">
+            <label>Buscar por título</label>
+            <input name="titulo" value="@ViewBag.FiltroTitulo" placeholder="Ej: Zelda" />
+        </div>
+        <div style="flex:1; min-width:150px;">
+            <label>Género</label>
+            <select name="genero">
+                <option value="">Todos</option>
+                @foreach (var g in ViewBag.Generos)
+                {
+                    <option value="@g" selected="@(ViewBag.FiltroGenero == g ? "selected" : null)">@g</option>
+                }
+            </select>
+        </div>
+        <div style="flex:1; min-width:150px;">
+            <label>Plataforma</label>
+            <select name="plataforma">
+                <option value="">Todas</option>
+                @foreach (var p in ViewBag.Plataformas)
+                {
+                    <option value="@p" selected="@(ViewBag.FiltroPlatforma == p ? "selected" : null)">@p</option>
+                }
+            </select>
+        </div>
+        <div>
+            <button type="submit" class="btn btn-primary">Filtrar</button>
+            <a href="/Juegos" class="btn btn-secondary" style="margin-left:8px;">Limpiar</a>
+        </div>
+    </form>
+</div>
+
+@if (!Model.Any())
+{
+    <p style="color:#aaa;">No hay juegos que coincidan con los filtros.</p>
+}
+else
+{
+    <div class="grid-cards">
+        @foreach (var j in Model)
+        {
+            <div class="game-card">
+                @if (!string.IsNullOrEmpty(j.UrlPortada))
+                {
+                    <img src="@j.UrlPortada" alt="@j.Titulo" onerror="this.style.display='none'" />
+                }
+                else
+                {
+                    <div style="height:140px; background:#0f3460; display:flex; align-items:center; justify-content:center; font-size:2rem;">🎮</div>
+                }
+                <div class="info">
+                    <h3>@j.Titulo</h3>
+                    <p>@j.Plataforma · @j.Genero</p>
+                    <p>⭐ @j.Nota.ToString("0.0")</p>
+                    <p style="margin-top:6px;">
+                        @{
+                            var badgeClass = j.Estado == "Completado" ? "badge-completado" : j.Estado == "EnProgreso" ? "badge-progreso" : "badge-sinempezar";
+                        }
+                        <span class="badge @badgeClass">@j.ObtenerEstadoTexto()</span>
+                    </p>
+                    <a href="/Juegos/Detalle/@j.Id" class="btn btn-primary" style="margin-top:10px; width:100%;">Ver ficha</a>
+                </div>
+            </div>
+        }
+    </div>
+}

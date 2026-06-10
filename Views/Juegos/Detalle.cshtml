@@ -1,0 +1,56 @@
+@model GameVault.Models.Juego
+@{
+    ViewData["Title"] = Model.Titulo;
+    var badgeClass = Model.Estado == "Completado" ? "badge-completado" : Model.Estado == "EnProgreso" ? "badge-progreso" : "badge-sinempezar";
+}
+
+<div style="display:flex; gap:24px; flex-wrap:wrap;">
+    <div style="flex:0 0 200px;">
+        @if (!string.IsNullOrEmpty(Model.UrlPortada))
+        {
+            <img src="@Model.UrlPortada" alt="@Model.Titulo" style="width:100%; border-radius:8px;" onerror="this.style.display='none'" />
+        }
+        else
+        {
+            <div style="height:280px; background:#0f3460; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:4rem;">🎮</div>
+        }
+    </div>
+
+    <div style="flex:1; min-width:250px;">
+        <h2 style="margin-bottom:8px;">@Model.Titulo</h2>
+        <span class="badge @badgeClass" style="margin-bottom:16px; display:inline-block;">@Model.ObtenerEstadoTexto()</span>
+
+        <div class="card">
+            <p><strong>Desarrollador:</strong> @Model.Desarrollador</p>
+            <p><strong>Año:</strong> @Model.FechaLanzamiento.ToString("yyyy")</p>
+            <p><strong>Plataforma:</strong> @Model.Plataforma</p>
+            <p><strong>Género:</strong> @Model.Genero</p>
+            <p><strong>Nota:</strong> ⭐ @Model.Nota.ToString("0.0")</p>
+            <p><strong>Horas jugadas:</strong> @Model.HorasJugadas h</p>
+            <p><strong>Resumen:</strong> @Model.ObtenerResumen()</p>
+        </div>
+
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:16px;">
+            <a href="/Juegos/Editar/@Model.Id" class="btn btn-secondary">✏️ Editar</a>
+
+            <form method="post" action="/Juegos/Eliminar/@Model.Id" onsubmit="return confirm('¿Eliminar este juego?')">
+                <button type="submit" class="btn btn-danger">🗑️ Eliminar</button>
+            </form>
+
+            <form method="post" action="/Juegos/AgregarPendiente">
+                <input type="hidden" name="id" value="@Model.Id" />
+                <button type="submit" class="btn btn-secondary">📋 Añadir a pendientes</button>
+            </form>
+        </div>
+
+        <div class="card" style="margin-top:20px;">
+            <p style="margin-bottom:12px;"><strong>Cambiar estado:</strong></p>
+            <form method="post" action="/Juegos/MarcarEstado" style="display:flex; gap:8px; flex-wrap:wrap;">
+                <input type="hidden" name="id" value="@Model.Id" />
+                <button type="submit" name="estado" value="SinEmpezar" class="btn btn-secondary">Sin empezar</button>
+                <button type="submit" name="estado" value="EnProgreso" class="btn btn-secondary">En progreso</button>
+                <button type="submit" name="estado" value="Completado" class="btn btn-success">Completado ✓</button>
+            </form>
+        </div>
+    </div>
+</div>

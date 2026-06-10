@@ -1,0 +1,46 @@
+@model GameVault.Models.Juego
+@{
+    ViewData["Title"] = "Editar Juego";
+}
+
+<h2 style="margin-bottom:20px;">✏️ Editar: @Model.Titulo</h2>
+
+<div class="card" style="max-width:600px;">
+    <form method="post" action="/Juegos/Editar/@Model.Id">
+        <input type="hidden" name="Id" value="@Model.Id" />
+
+        <label>Título</label>
+        <input name="Titulo" value="@Model.Titulo" required />
+
+        <label>Desarrollador</label>
+        <input name="Desarrollador" value="@Model.Desarrollador" />
+
+        <label>Año de lanzamiento</label>
+        <input name="FechaLanzamiento" type="number" value="@Model.FechaLanzamiento" />
+
+        <label>Plataforma</label>
+        <input name="Plataforma" value="@Model.Plataforma" />
+
+        <label>Género</label>
+        <input name="Genero" value="@Model.Genero" />
+
+        <label>Nota (0-10)</label>
+        <input name="Nota" type="number" step="0.1" min="0" max="10" value="@Model.Nota" />
+
+        <label>Horas jugadas</label>
+        <input name="HorasJugadas" type="number" min="0" value="@Model.HorasJugadas" />
+
+        <label>Estado</label>
+        <select name="Estado">
+            <option value="SinEmpezar" selected="@(Model.Estado == "SinEmpezar" ? "selected" : null)">Sin empezar</option>
+            <option value="EnProgreso" selected="@(Model.Estado == "EnProgreso" ? "selected" : null)">En progreso</option>
+            <option value="Completado" selected="@(Model.Estado == "Completado" ? "selected" : null)">Completado</option>
+        </select>
+
+        <label>URL Portada</label>
+        <input name="UrlPortada" value="@Model.UrlPortada" />
+
+        <button type="submit" class="btn btn-primary" style="width:100%; margin-top:8px;">Guardar cambios</button>
+        <a href="/Juegos/Detalle/@Model.Id" class="btn btn-secondary" style="width:100%; margin-top:8px; text-align:center;">Cancelar</a>
+    </form>
+</div>

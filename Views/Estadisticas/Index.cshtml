@@ -1,0 +1,96 @@
+@{
+    ViewData["Title"] = "Estadísticas";
+    var plataformas = ViewBag.Plataformas as string[];
+    var generos = ViewBag.Generos as string[];
+    var matriz = ViewBag.Matriz as int[,];
+    var top5 = ViewBag.Top5 as List<GameVault.Models.Juego>;
+}
+
+<h2 style="margin-bottom:24px;">📊 Estadísticas de la colección</h2>
+
+<div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(200px,1fr)); gap:16px; margin-bottom:32px;">
+    <div class="card" style="text-align:center;">
+        <div style="font-size:2rem; color:#e94560;">@ViewBag.PorcentajeCompletados.ToString("0.0")%</div>
+        <p style="color:#aaa;">Juegos completados</p>
+    </div>
+    <div class="card" style="text-align:center;">
+        <div style="font-size:2rem; color:#e94560;">@ViewBag.TotalHoras h</div>
+        <p style="color:#aaa;">Total horas jugadas</p>
+    </div>
+    <div class="card" style="text-align:center;">
+        <div style="font-size:2rem; color:#e94560;">@ViewBag.NotaMedia.ToString("0.0")</div>
+        <p style="color:#aaa;">Nota media</p>
+    </div>
+    <div class="card" style="text-align:center;">
+        <div style="font-size:1.2rem; color:#e94560;">@ViewBag.GeneroFavorito</div>
+        <p style="color:#aaa;">Género favorito</p>
+    </div>
+    <div class="card" style="text-align:center;">
+        <div style="font-size:1.2rem; color:#e94560;">@ViewBag.PlataformaFavorita</div>
+        <p style="color:#aaa;">Plataforma favorita</p>
+    </div>
+</div>
+
+@if (top5 != null && top5.Any())
+{
+    <h3 style="margin-bottom:16px;">🏆 Top 5 mejor valorados</h3>
+    <div class="card" style="margin-bottom:32px;">
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Título</th>
+                    <th>Plataforma</th>
+                    <th>Nota</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (int i = 0; i < top5.Count; i++)
+                {
+                    <tr>
+                        <td>@(i + 1)</td>
+                        <td><a href="/Juegos/Detalle/@top5[i].Id" style="color:#e94560;">@top5[i].Titulo</a></td>
+                        <td>@top5[i].Plataforma</td>
+                        <td>⭐ @top5[i].Nota.ToString("0.0")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+
+@if (plataformas != null && plataformas.Length > 0 && generos != null && generos.Length > 0 && matriz != null)
+{
+    <h3 style="margin-bottom:16px;">🗂️ Tabla Plataforma × Género</h3>
+    <div class="card" style="overflow-x:auto;">
+        <table>
+            <thead>
+                <tr>
+                    <th>Plataforma / Género</th>
+                    @foreach (var g in generos)
+                    {
+                        <th>@g</th>
+                    }
+                </tr>
+            </thead>
+            <tbody>
+                @for (int i = 0; i < plataformas.Length; i++)
+                {
+                    <tr>
+                        <td><strong>@plataformas[i]</strong></td>
+                        @for (int k = 0; k < generos.Length; k++)
+                        {
+                            <td style="text-align:center;">@(matriz[i, k] > 0 ? matriz[i, k].ToString() : "-")</td>
+                        }
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+else
+{
+    <div class="card">
+        <p style="color:#aaa;">Añade juegos a tu colección para ver la tabla.</p>
+    </div>
+}

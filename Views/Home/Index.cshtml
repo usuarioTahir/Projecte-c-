@@ -1,0 +1,25 @@
+﻿@{
+    ViewData["Title"] = "Inicio";
+}
+
+<h1 style="margin-bottom:24px;">🎮 Bienvenido a GameVault</h1>
+<p style="color:#aaa; margin-bottom:32px;">Tu colección personal de videojuegos.</p>
+
+<div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(220px,1fr)); gap:16px;">
+    <div class="card" style="text-align:center;">
+        <div style="font-size:2rem;">🕹️</div>
+        <a href="/Juegos" class="btn btn-primary" style="margin-top:12px; width:100%;">Ver mi colección</a>
+    </div>
+    <div class="card" style="text-align:center;">
+        <div style="font-size:2rem;">➕</div>
+        <a href="/Juegos/Crear" class="btn btn-secondary" style="margin-top:12px; width:100%;">Añadir juego</a>
+    </div>
+    <div class="card" style="text-align:center;">
+        <div style="font-size:2rem;">🔍</div>
+        <a href="/Rawg" class="btn btn-secondary" style="margin-top:12px; width:100%;">Buscar en RAWG</a>
+    </div>
+    <div class="card" style="text-align:center;">
+        <div style="font-size:2rem;">📊</div>
+        <a href="/Estadisticas" class="btn btn-secondary" style="margin-top:12px; width:100%;">Ver estadísticas</a>
+    </div>
+</div>

@@ -345,11 +345,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\Tahir\\Desktop\\ActividadesPendientes(EXTRAORDINARIA)\\Programacion\\GameVault\\GameVault.csproj",
+      "projectUniqueName": "C:\\Users\\Tahir\\Desktop\\Recuperaciones\\Programacion\\GameVault\\GameVault.csproj",
       "projectName": "GameVault",
-      "projectPath": "C:\\Users\\Tahir\\Desktop\\ActividadesPendientes(EXTRAORDINARIA)\\Programacion\\GameVault\\GameVault.csproj",
+      "projectPath": "C:\\Users\\Tahir\\Desktop\\Recuperaciones\\Programacion\\GameVault\\GameVault.csproj",
       "packagesPath": "C:\\Users\\Tahir\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\Tahir\\Desktop\\ActividadesPendientes(EXTRAORDINARIA)\\Programacion\\GameVault\\obj\\",
+      "outputPath": "C:\\Users\\Tahir\\Desktop\\Recuperaciones\\Programacion\\GameVault\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "C:\\Users\\Tahir\\AppData\\Roaming\\NuGet\\NuGet.Config"

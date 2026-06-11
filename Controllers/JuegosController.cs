@@ -7,10 +7,12 @@ namespace GameVault.Controllers
     public class JuegosController : Controller
     {
         private readonly JuegoService _service;
+        private readonly RawgService _rawg;
 
-        public JuegosController(JuegoService service)
+        public JuegosController(JuegoService service, RawgService rawg)
         {
             _service = service;
+            _rawg = rawg;
         }
 
         public IActionResult Index(string? titulo, string? genero, string? plataforma)
@@ -38,7 +40,8 @@ namespace GameVault.Controllers
         }
 
         [HttpPost]
-        public IActionResult Crear(Juego juego)
+        public IActionResult Crear(Juego juego, string? plataformaDescarga, double tamanyoGB,
+                                   string? estadoDisco, bool tieneEstuche, string? edicion, bool esDigital)
         {
             var notaStr = juego.Nota.ToString();
             if (!_service.ValidarNota(notaStr))
@@ -47,14 +50,46 @@ namespace GameVault.Controllers
                 return View(juego);
             }
 
-            if (!string.IsNullOrEmpty(juego.UrlPortada) && !_service.ValidarUrl(juego.UrlPortada))
+            juego.Titulo = _service.NormalizarTitulo(juego.Titulo);
+
+            if (esDigital)
             {
-                ModelState.AddModelError("UrlPortada", "La URL de la portada no es válida");
-                return View(juego);
+                var jd = new JuegoDigital
+                {
+                    Titulo = juego.Titulo,
+                    Desarrollador = juego.Desarrollador,
+                    FechaLanzamiento = juego.FechaLanzamiento,
+                    Plataforma = juego.Plataforma,
+                    Genero = juego.Genero,
+                    Nota = juego.Nota,
+                    HorasJugadas = juego.HorasJugadas,
+                    Estado = juego.Estado,
+                    UrlPortada = juego.UrlPortada,
+                    PlataformaDescarga = plataformaDescarga ?? "",
+                    TamanyoGB = tamanyoGB
+                };
+                _service.Insertar(jd);
+            }
+            else
+            {
+                var jf = new JuegoFisico
+                {
+                    Titulo = juego.Titulo,
+                    Desarrollador = juego.Desarrollador,
+                    FechaLanzamiento = juego.FechaLanzamiento,
+                    Plataforma = juego.Plataforma,
+                    Genero = juego.Genero,
+                    Nota = juego.Nota,
+                    HorasJugadas = juego.HorasJugadas,
+                    Estado = juego.Estado,
+                    UrlPortada = juego.UrlPortada,
+                    EstadoDisco = estadoDisco ?? "Bueno",
+                    TieneEstuche = tieneEstuche,
+                    Edicion = edicion ?? "Estándar"
+                };
+                _service.Insertar(jf);
             }
 
-            juego.Titulo = _service.NormalizarTitulo(juego.Titulo);
-            _service.Insertar(juego);
             return RedirectToAction("Index");
         }
 

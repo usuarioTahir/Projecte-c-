@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "Uw5WVihahWI=",
+  "dgSpecHash": "G5VKGIx0Kjo=",
   "success": true,
-  "projectFilePath": "C:\\Users\\Tahir\\Desktop\\ActividadesPendientes(EXTRAORDINARIA)\\Programacion\\GameVault\\GameVault.csproj",
+  "projectFilePath": "C:\\Users\\Tahir\\Desktop\\Recuperaciones\\Programacion\\GameVault\\GameVault.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\Tahir\\.nuget\\packages\\microsoft.data.sqlite\\10.0.8\\microsoft.data.sqlite.10.0.8.nupkg.sha512",
     "C:\\Users\\Tahir\\.nuget\\packages\\microsoft.data.sqlite.core\\10.0.8\\microsoft.data.sqlite.core.10.0.8.nupkg.sha512",

@@ -38,8 +38,37 @@
         <label>URL Portada</label>
         <input name="UrlPortada" placeholder="https://..." />
 
-        <label>Tamaño (GB)</label>
-        <input name="tamanyoGB" type="number" step="0.1" min="0" />
+        <label>Tipo de juego</label>
+        <select name="esDigital" id="esDigital" onchange="toggleTipo()">
+            <option value="false">Físico</option>
+            <option value="true">Digital</option>
+        </select>
+
+        <div id="camposFisico">
+            <label>Estado del disco</label>
+            <select name="estadoDisco">
+                <option value="Bueno">Bueno</option>
+                <option value="Rayado">Rayado</option>
+                <option value="Dañado">Dañado</option>
+            </select>
+
+            <label>¿Tiene estuche?</label>
+            <select name="tieneEstuche">
+                <option value="true">Sí</option>
+                <option value="false">No</option>
+            </select>
+
+            <label>Edición</label>
+            <input name="edicion" placeholder="Estándar, Coleccionista..." />
+        </div>
+
+        <div id="camposDigital" style="display:none;">
+            <label>Plataforma de descarga</label>
+            <input name="plataformaDescarga" placeholder="Steam, Epic, PSN..." />
+
+            <label>Tamaño (GB)</label>
+            <input name="tamanyoGB" type="number" step="0.1" min="0" />
+        </div>
 
         @if (ViewData.ModelState.ErrorCount > 0)
         {

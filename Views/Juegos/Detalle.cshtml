@@ -22,12 +22,25 @@
 
         <div class="card">
             <p><strong>Desarrollador:</strong> @Model.Desarrollador</p>
-            <p><strong>Año:</strong> @Model.FechaLanzamiento.ToString("yyyy")</p>
+            <p><strong>Año:</strong> @Model.FechaLanzamiento</p>
             <p><strong>Plataforma:</strong> @Model.Plataforma</p>
             <p><strong>Género:</strong> @Model.Genero</p>
             <p><strong>Nota:</strong> ⭐ @Model.Nota.ToString("0.0")</p>
             <p><strong>Horas jugadas:</strong> @Model.HorasJugadas h</p>
             <p><strong>Resumen:</strong> @Model.ObtenerResumen()</p>
+            @if (Model is GameVault.Models.JuegoDigital jd)
+            {
+                <p><strong>Tipo:</strong> Digital</p>
+                <p><strong>Plataforma de descarga:</strong> @jd.PlataformaDescarga</p>
+                <p><strong>Tamaño:</strong> @jd.TamanyoGB GB</p>
+            }
+            else if (Model is GameVault.Models.JuegoFisico jf)
+            {
+                <p><strong>Tipo:</strong> Físico</p>
+                <p><strong>Estado del disco:</strong> @jf.EstadoDisco</p>
+                <p><strong>Estuche:</strong> @(jf.TieneEstuche ? "Sí" : "No")</p>
+                <p><strong>Edición:</strong> @jf.Edicion</p>
+            }
         </div>
 
         <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:16px;">
